@@ -16,6 +16,8 @@ pub use operator::Operator;
 mod token;
 pub use token::{TokLoc, TokenKind};
 
+mod tok_str;
+
 #[macro_export]
 macro_rules! parse_statement {
     ($code: literal) => {{

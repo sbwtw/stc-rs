@@ -1,7 +1,7 @@
 use crate::ast::*;
 use crate::backend::CompiledCode;
-use crate::context::task::TaskInfo;
 use crate::context::ModuleKind;
+use crate::context::task::TaskInfo;
 use crate::parser::StString;
 use indexmap::IndexMap;
 use log::warn;
@@ -172,7 +172,7 @@ impl PrototypeImpl {
     }
 }
 
-fn proto_name_string(name: &StString) -> Cow<String> {
+fn proto_name_string(name: &StString) -> Cow<'_, str> {
     let s = name.string();
 
     if s.is_empty() {

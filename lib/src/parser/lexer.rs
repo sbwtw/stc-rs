@@ -244,7 +244,7 @@ impl StLexerBuilder {
         self
     }
 
-    pub fn build_str(self, input: &str) -> StLexer {
+    pub fn build_str<'a>(self, input: &'a str) -> StLexer<'a> {
         StLexer {
             buffer: Box::new(IterBuffer::new(input.chars())),
             keywords: self.keywords,
@@ -262,7 +262,7 @@ impl StLexerBuilder {
         }
     }
 
-    pub fn build_file(self, file: &str) -> io::Result<StLexer> {
+    pub fn build_file(self, file: &str) -> io::Result<StLexer<'static>> {
         Ok(StLexer {
             buffer: Box::new(StreamBuffer::from_file(file)?),
             keywords: self.keywords,

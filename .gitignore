@@ -1,6 +1,7 @@
 /target
 .idea/
 .vscode/
+.zed/
 *.h
 *.dot
 *.svg

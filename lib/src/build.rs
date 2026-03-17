@@ -4,7 +4,7 @@ fn main() {
     #[cfg(feature = "lalrpop_parser")]
     lalrpop::Configuration::new()
         .use_cargo_dir_conventions()
-        .process_file("src/parser/lalrpop_impl/st.lalrpop")
+        .process()
         .unwrap();
 
     let manifest = env::var("CARGO_MANIFEST_DIR").unwrap();
