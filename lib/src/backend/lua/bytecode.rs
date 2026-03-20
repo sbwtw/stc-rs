@@ -4,7 +4,7 @@ use indexmap::{IndexMap, IndexSet};
 use std::fmt::{Display, Formatter, Write};
 use std::hash::{Hash, Hasher};
 
-use super::register::{Reg, RK};
+use super::register::{RK, Reg};
 use super::{ConstIdx, LuaType, LuaVarKind};
 
 macro_rules! excess_k {
@@ -145,7 +145,7 @@ enum LuaOpCode {
 
 pub struct LuaExecState {}
 
-#[derive(PartialEq, Debug, Clone)]
+#[derive(Debug, Clone)]
 pub enum LuaConstants {
     Nil,
     String(String),
@@ -168,6 +168,25 @@ impl LuaConstants {
         match *self {
             Self::Integer(i) if i >= i8::MIN as i64 && i <= i8::MAX as i64 => Some(i as i8),
             _ => None,
+        }
+    }
+}
+
+impl PartialEq for LuaConstants {
+    fn eq(&self, other: &Self) -> bool {
+        use LuaConstants::*;
+        match (self, other) {
+            (Nil, Nil) => true,
+            (String(a), String(b)) => a == b,
+            (Integer(a), Integer(b)) => a == b,
+            (Float(a), Float(b)) => a.to_bits() == b.to_bits(),
+            (Function(a), Function(b)) => {
+                // Compare function pointer addresses. Note: this comparison can be
+                // unpredictable across some codegen/unit boundaries, but it provides
+                // a deterministic equality for the purposes of sets/maps here.
+                (*a as usize) == (*b as usize)
+            }
+            _ => false,
         }
     }
 }
