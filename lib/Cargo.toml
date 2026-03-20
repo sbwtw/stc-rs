@@ -27,7 +27,7 @@ log = "*"
 indexmap = "*"
 byteorder = "*"
 uuid = { version = "*", features = ["v4", "fast-rng", "macro-diagnostics", "serde"] }
-inkwell = { version = "*", optional = true, features = ["llvm18-0-prefer-dynamic"] }
+inkwell = { version = "^0.8", optional = true, features = ["llvm21-1"] }
 mlua = { version = "*", features = ["lua54", "macros", "async"], optional = true }
 serde = { version = "*", features = ["derive"] }
 
