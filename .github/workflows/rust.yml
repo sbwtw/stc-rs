@@ -20,22 +20,22 @@ jobs:
 
       - uses: KyleMayes/install-llvm-action@v2
         with:
-          version: "21"
-          directory: ${{ runner.temp }}/llvm-21
+          version: "23"
+          directory: ${{ runner.temp }}/llvm-23
 
       - uses: actions/checkout@v3
 
       - name: Build
         run: cargo build --verbose
         env:
-          LLVM_SYS_210_PREFIX: ${{ runner.temp }}/llvm-21
+          LLVM_SYS_231_PREFIX: ${{ runner.temp }}/llvm-23
       - name: Run tests
         run: |
           cargo test --verbose
         env:
-          LLVM_SYS_210_PREFIX: ${{ runner.temp }}/llvm-21
+          LLVM_SYS_231_PREFIX: ${{ runner.temp }}/llvm-23
       - name: Run tests with default parser
         run: |
           cargo test --verbose --no-default-features --package stc-rs
         env:
-          LLVM_SYS_210_PREFIX: ${{ runner.temp }}/llvm-21
+          LLVM_SYS_231_PREFIX: ${{ runner.temp }}/llvm-23

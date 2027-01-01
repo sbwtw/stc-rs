@@ -1,4 +1,4 @@
-use mlua::{ChunkMode, Lua};
+use mlua::{Lua, chunk::ChunkMode};
 use std::io::Write;
 use std::process::Command;
 

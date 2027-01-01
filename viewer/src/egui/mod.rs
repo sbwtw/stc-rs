@@ -1,7 +1,7 @@
 use crate::app::StcViewerApp;
 use crate::{PrototypeContent, PrototypeDisplayName};
 use eframe::egui::{self, ComboBox, Theme};
-use eframe::egui::{vec2, CollapsingHeader, FontId, Label, RichText, TextEdit};
+use eframe::egui::{CollapsingHeader, FontId, Label, RichText, TextEdit, vec2};
 use log::*;
 use stc::prelude::*;
 use std::default::Default;
@@ -98,44 +98,42 @@ impl StcViewerEGui {
 }
 
 impl eframe::App for StcViewerEGui {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         // Left panel
-        egui::SidePanel::left("left")
-            .resizable(true)
-            .show(ctx, |ui| {
-                ui.vertical(|ui| {
-                    ui.horizontal(|ui| {
-                        // Search input
-                        let input = TextEdit::singleline(&mut self.search_text)
-                            .min_size(vec2(100., 0.))
-                            .desired_width(200.);
-                        ui.add(input);
-                        // ui.add_sized([100f32, ui.available_height()], input);
+        egui::Panel::left("left").resizable(true).show(ui, |ui| {
+            ui.vertical(|ui| {
+                ui.horizontal(|ui| {
+                    // Search input
+                    let input = TextEdit::singleline(&mut self.search_text)
+                        .min_size(vec2(100., 0.))
+                        .desired_width(200.);
+                    ui.add(input);
+                    // ui.add_sized([100f32, ui.available_height()], input);
 
-                        // Refresh button
-                        let search_button = ui.button("Search");
-                        if search_button.clicked() {
-                            trace!("Search clicked")
-                        }
-                    });
-
-                    // Data-Tree
-                    let contexts: Vec<_> = self
-                        .app
-                        .mgr
-                        .read()
-                        .contexts()
-                        .filter(|x| x.read().is_app_ctx())
-                        .cloned()
-                        .collect();
-                    for app_ctx in contexts {
-                        self.ui_app(ui, app_ctx.clone());
+                    // Refresh button
+                    let search_button = ui.button("Search");
+                    if search_button.clicked() {
+                        trace!("Search clicked")
                     }
                 });
+
+                // Data-Tree
+                let contexts: Vec<_> = self
+                    .app
+                    .mgr
+                    .read()
+                    .contexts()
+                    .filter(|x| x.read().is_app_ctx())
+                    .cloned()
+                    .collect();
+                for app_ctx in contexts {
+                    self.ui_app(ui, app_ctx.clone());
+                }
             });
+        });
 
         // Right panel
-        egui::CentralPanel::default().show(ctx, |ui| {
+        egui::CentralPanel::default().show(ui, |ui| {
             // Tools Bar
             ui.horizontal(|ui| {
                 ComboBox::from_label("Backend")
